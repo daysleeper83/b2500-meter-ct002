@@ -2,10 +2,10 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [ main ]
-    tags: [ "*.*.*" ]
+    branches: [ main, ct002 ]
+    tags: [ "*.*.*", "ct002" ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, develop ]
 
 permissions:
   packages: write
@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install pipenv
-          pipenv install --dev
+          pipenv sync --dev
 
       - name: Run tests
         run: pipenv run python3 -m pytest --junitxml=test-results.xml
